@@ -29,35 +29,30 @@ export const retrieveOrder = async (id: string) => {
     .catch((err) => medusaError(err))
 }
 
-export const listOrders = async (
-  limit: number = 10,
-  offset: number = 0,
-  filters?: Record<string, unknown>
-) => {
-  const headers = {
-    ...(await getAuthHeaders()),
-  }
+export const listOrders = async () => {
+  const headers = await getAuthHeaders()
 
-  const next = {
-    ...(await getCacheOptions("orders")),
-  }
+  try {
+    const response =
+      await sdk.client.fetch<HttpTypes.StoreOrderListResponse>(
+        `/store/orders`,
+        {
+          method: "GET",
+          query: {
+            limit: 100,
+            offset: 0,
+            order: "-created_at",
+          },
+          headers,
+          cache: "no-store",
+        }
+      )
 
-  return sdk.client
-    .fetch<HttpTypes.StoreOrderListResponse>(`/store/orders`, {
-      method: "GET",
-      query: {
-        limit,
-        offset,
-        order: "-created_at",
-        fields: "*items,+items.metadata,*items.variant,*items.product",
-        ...filters,
-      },
-      headers,
-      next,
-      cache: "force-cache",
-    })
-    .then(({ orders }) => orders)
-    .catch((err) => medusaError(err))
+    return response.orders
+  } catch (err) {
+    console.error("ORDER ERROR:", err)
+    return medusaError(err)
+  }
 }
 
 export const createTransferRequest = async (
