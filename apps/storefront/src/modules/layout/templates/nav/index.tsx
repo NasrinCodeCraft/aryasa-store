@@ -131,6 +131,7 @@ export default async function Nav() {
           <div
             className="
               flex
+              justify-between
               min-h-[76px]
               items-center
               gap-4
@@ -191,22 +192,22 @@ export default async function Nav() {
                 </div>
               </div>
             </LocalizedClientLink>
-
             {/* =================================================
                 SEARCH
             ================================================== */}
 
-            <div className="min-w-0 flex-1">
+            <div className="hidden lg:flex flex-1 min-w-0">
               <SearchForm />
             </div>
 
-            {/* =================================================
+            <div className="flex gap-5">
+              {/* =================================================
                 ACCOUNT
             ================================================== */}
 
-            <LocalizedClientLink
-              href="/account"
-              className="
+              <LocalizedClientLink
+                href="/account"
+                className="
                 hidden
                 shrink-0
                 items-center
@@ -221,16 +222,16 @@ export default async function Nav() {
                 hover:bg-[rgb(var(--color-surface-muted))]
                 sm:flex
               "
-            >
-              <User
-                className="
+              >
+                <User
+                  className="
                   h-5
                   w-5
                   text-[rgb(var(--color-primary))]
                 "
-              />
+                />
 
-              <div className="hidden xl:block">
+                <div className="hidden xl:block">
                 <span
                   className="
                     block
@@ -241,28 +242,28 @@ export default async function Nav() {
                   حساب کاربری
                 </span>
 
-                <span
-                  className="
+                  <span
+                    className="
                     block
                     text-xs
                     font-bold
                     text-[rgb(var(--color-foreground))]
                   "
-                >
+                  >
                   ورود / ثبت‌نام
                 </span>
-              </div>
-            </LocalizedClientLink>
+                </div>
+              </LocalizedClientLink>
 
-            {/* =================================================
+              {/* =================================================
                 CART
             ================================================== */}
 
-            <Suspense
-              fallback={
-                <LocalizedClientLink
-                  href="/cart"
-                  className="
+              <Suspense
+                fallback={
+                  <LocalizedClientLink
+                    href="/cart"
+                    className="
                     flex
                     h-11
                     w-11
@@ -273,14 +274,20 @@ export default async function Nav() {
                     border
                     border-[rgb(var(--color-border))]
                   "
-                >
-                  <span className="text-sm">🛒</span>
-                </LocalizedClientLink>
-              }
-            >
-              <CartButton />
-            </Suspense>
+                  >
+                    <span className="text-sm">🛒</span>
+                  </LocalizedClientLink>
+                }
+              >
+                <CartButton />
+              </Suspense>
+            </div>
           </div>
+
+          <div className="flex lg:hidden flex-1 min-w-0 mb-8">
+            <SearchForm />
+          </div>
+
         </div>
       </div>
 

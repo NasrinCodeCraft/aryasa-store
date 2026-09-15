@@ -82,7 +82,7 @@ const RefinementList = ({
       dir="rtl"
       className="
         w-full
-        text-[rgb(var(--color-foreground))]
+        text-[rgb(var(--color-foreground))] shrink-0 lg:w-[250px]
       "
       data-testid={dataTestId}
     >
@@ -120,18 +120,18 @@ const RefinementList = ({
       </div>
 
       {/* Options */}
-      {!hideOptionsPicker && (
-        <div className="mt-5">
-          <div className="mb-3 text-xs font-bold">
-            فیلتر محصولات
-          </div>
+      {/*{!hideOptionsPicker && (*/}
+      {/*  <div className="mt-5">*/}
+      {/*    <div className="mb-3 text-xs font-bold">*/}
+      {/*      فیلتر محصولات*/}
+      {/*    </div>*/}
 
-          <OptionsPicker
-            selectedValueIds={selectedOptionValueIds}
-            setOptionValueIds={setOptionValueIds}
-          />
-        </div>
-      )}
+      {/*    <OptionsPicker*/}
+      {/*      selectedValueIds={selectedOptionValueIds}*/}
+      {/*      setOptionValueIds={setOptionValueIds}*/}
+      {/*    />*/}
+      {/*  </div>*/}
+      {/*)}*/}
     </aside>
   )
 }

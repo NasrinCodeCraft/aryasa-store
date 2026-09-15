@@ -2,6 +2,7 @@ import { listCategories } from "@lib/data/categories"
 import { listCollections } from "@lib/data/collections"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { ArrowUpRightMini, ChevronDownMini } from "@medusajs/icons"
+import Image from "next/image"
 
 export default async function Footer() {
   const { collections } = await listCollections({
@@ -222,23 +223,28 @@ export default async function Footer() {
                 gap-3
               "
             >
-              <div
+
+              <LocalizedClientLink
+                href="/"
                 className="
-                  flex
-                  h-12
-                  w-12
-                  items-center
-                  justify-center
-                  rounded-2xl
-                  bg-[rgb(var(--color-accent))]
-                  text-lg
-                  font-black
-                  text-[rgb(var(--color-primary))]
-                  shadow-lg
-                "
+              flex
+              shrink-0
+              flex-col
+              items-center
+              justify-center
+              leading-none
+              bg-white/80
+              rounded-xl
+            "
+                data-testid="store-link"
               >
-                A
-              </div>
+                <Image
+                  src="/images/aryasa-logo.png"
+                  alt="آریاسا"
+                  width={100}
+                  height={50}
+                />
+              </LocalizedClientLink>
 
               <div>
                 <div className="text-xl font-black tracking-tight">

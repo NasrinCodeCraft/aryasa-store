@@ -677,46 +677,46 @@ const Overview = ({ customer, orders }: OverviewProps) => {
           </p>
         </LocalizedClientLink>
 
-        <LocalizedClientLink
-          href="/account/addresses"
-          className="
-            group
-            rounded-2xl
-            border
-            border-[rgb(var(--color-border))]
-            bg-[rgb(var(--color-surface))]
-            p-5
-            shadow-[var(--shadow-card)]
-            transition-all
-            duration-200
-            hover:-translate-y-1
-            hover:border-[rgb(var(--color-primary)/0.3)]
-            hover:shadow-[var(--shadow-elevated)]
-          "
-        >
-          <span
-            className="
-              flex
-              h-10
-              w-10
-              items-center
-              justify-center
-              rounded-xl
-              bg-[rgb(var(--color-primary)/0.08)]
-              text-[rgb(var(--color-primary))]
-            "
-          >
-            📍
-          </span>
+        {/*<LocalizedClientLink*/}
+        {/*  href="/account/addresses"*/}
+        {/*  className="*/}
+        {/*    group*/}
+        {/*    rounded-2xl*/}
+        {/*    border*/}
+        {/*    border-[rgb(var(--color-border))]*/}
+        {/*    bg-[rgb(var(--color-surface))]*/}
+        {/*    p-5*/}
+        {/*    shadow-[var(--shadow-card)]*/}
+        {/*    transition-all*/}
+        {/*    duration-200*/}
+        {/*    hover:-translate-y-1*/}
+        {/*    hover:border-[rgb(var(--color-primary)/0.3)]*/}
+        {/*    hover:shadow-[var(--shadow-elevated)]*/}
+        {/*  "*/}
+        {/*>*/}
+        {/*  <span*/}
+        {/*    className="*/}
+        {/*      flex*/}
+        {/*      h-10*/}
+        {/*      w-10*/}
+        {/*      items-center*/}
+        {/*      justify-center*/}
+        {/*      rounded-xl*/}
+        {/*      bg-[rgb(var(--color-primary)/0.08)]*/}
+        {/*      text-[rgb(var(--color-primary))]*/}
+        {/*    "*/}
+        {/*  >*/}
+        {/*    📍*/}
+        {/*  </span>*/}
 
-          <h3 className="mt-4 text-sm font-black">
-            آدرس‌ها
-          </h3>
+        {/*  <h3 className="mt-4 text-sm font-black">*/}
+        {/*    آدرس‌ها*/}
+        {/*  </h3>*/}
 
-          <p className="mt-1 text-[10px] leading-5 text-[rgb(var(--color-foreground-muted))]">
-            آدرس‌های ارسال خود را مدیریت کنید.
-          </p>
-        </LocalizedClientLink>
+        {/*  <p className="mt-1 text-[10px] leading-5 text-[rgb(var(--color-foreground-muted))]">*/}
+        {/*    آدرس‌های ارسال خود را مدیریت کنید.*/}
+        {/*  </p>*/}
+        {/*</LocalizedClientLink>*/}
 
         <LocalizedClientLink
           href="/store"
