@@ -11,16 +11,16 @@ type ConvertToLocaleParams = {
 export const convertToLocale = ({
   amount,
   currency_code,
-  minimumFractionDigits,
-  maximumFractionDigits,
-  locale = "en-US",
+  locale = "fa-IR",
 }: ConvertToLocaleParams) => {
-  return currency_code && !isEmpty(currency_code)
-    ? new Intl.NumberFormat(locale, {
-        style: "currency",
-        currency: currency_code,
-        minimumFractionDigits,
-        maximumFractionDigits,
-      }).format(amount)
-    : amount.toString()
+  if (!currency_code || currency_code.toUpperCase() !== "IRT") {
+    return new Intl.NumberFormat(locale, {
+      maximumFractionDigits: 0,
+    }).format(amount)
+  }
+
+  return `${new Intl.NumberFormat("fa-IR", {
+    maximumFractionDigits: 0,
+    minimumFractionDigits: 0,
+  }).format(amount)} تومان`
 }

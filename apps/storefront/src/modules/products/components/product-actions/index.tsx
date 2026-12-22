@@ -1,3 +1,4 @@
+
 "use client"
 
 import { addToCart } from "@lib/data/cart"
@@ -6,7 +7,12 @@ import { HttpTypes } from "@medusajs/types"
 import { Button } from "@modules/common/components/ui"
 import OptionSelect from "@modules/products/components/product-actions/option-select"
 import { isEqual } from "lodash"
-import { useParams, usePathname, useSearchParams, useRouter } from "next/navigation"
+import {
+  useParams,
+  usePathname,
+  useSearchParams,
+  useRouter,
+} from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 
 import ProductPrice from "../product-price"
@@ -18,39 +24,107 @@ type ProductActionsProps = {
   disabled?: boolean
 }
 
+type ProductMetadata = {
+  unit_label?: string
+  quantity_min?: number
+  quantity_max?: number
+  quantity_step?: number
+  quantity_precision?: number
+}
+
 const optionsAsKeymap = (
   variantOptions: HttpTypes.StoreProductVariant["options"]
 ) => {
-  return variantOptions?.reduce((acc: Record<string, string>, varopt) => {
-    if (varopt.option_id) {
-      acc[varopt.option_id] = varopt.value
-    }
+  return variantOptions?.reduce(
+    (acc: Record<string, string>, varopt) => {
+      if (varopt.option_id) {
+        acc[varopt.option_id] = varopt.value
+      }
 
-    return acc
-  }, {})
+      return acc
+    },
+    {}
+  )
+}
+
+const getValidNumber = (value: unknown, fallback: number) => {
+  const number = Number(value)
+
+  return Number.isFinite(number) ? number : fallback
 }
 
 export default function ProductActions({
-                                         product,
-                                         disabled,
-                                       }: ProductActionsProps) {
+  product,
+  disabled,
+}: ProductActionsProps) {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
 
-  const [quantity, setQuantity] = useState(1)
+  const countryCode = useParams().countryCode as string
 
-  const [options, setOptions] = useState<Record<string, string | undefined>>(
-    {}
+  // -----------------------------------------
+  // Product quantity settings from metadata
+  // -----------------------------------------
+
+  const metadata = (product.metadata ?? {}) as ProductMetadata
+
+  const unitLabel =
+    typeof metadata.unit_label === "string" &&
+    metadata.unit_label.trim()
+      ? metadata.unit_label
+      : "عدد"
+
+  const minQuantity = Math.max(
+    0.001,
+    getValidNumber(metadata.quantity_min, 1)
   )
+
+  const quantityStep = Math.max(
+    0.001,
+    getValidNumber(metadata.quantity_step, 1)
+  )
+
+  const maxQuantity =
+    metadata.quantity_max != null
+      ? getValidNumber(metadata.quantity_max, Infinity)
+      : Infinity
+
+  const quantityPrecision = Math.min(
+    4,
+    Math.max(
+      0,
+      getValidNumber(metadata.quantity_precision, 0)
+    )
+  )
+
+  // -----------------------------------------
+  // States
+  // -----------------------------------------
+
+  const [quantityInput, setQuantityInput] = useState(
+    String(minQuantity)
+  )
+
+  const [options, setOptions] = useState<
+    Record<string, string | undefined>
+  >({})
 
   const [isAdding, setIsAdding] = useState(false)
 
-  const countryCode = useParams().countryCode as string
+  const quantity = Number(
+    quantityInput.replace(/٫/g, ".").replace(/,/g, ".")
+  )
 
-  /* ---------------------------------------------
-     Default variant
-  --------------------------------------------- */
+  const validQuantity =
+    quantityInput.trim() !== "" &&
+    Number.isFinite(quantity) &&
+    quantity >= minQuantity &&
+    quantity <= maxQuantity
+
+  // -----------------------------------------
+  // Default variant
+  // -----------------------------------------
 
   useEffect(() => {
     if (product.variants?.length === 1) {
@@ -62,9 +136,9 @@ export default function ProductActions({
     }
   }, [product.variants])
 
-  /* ---------------------------------------------
-     Selected variant
-  --------------------------------------------- */
+  // -----------------------------------------
+  // Selected variant
+  // -----------------------------------------
 
   const selectedVariant = useMemo(() => {
     if (!product.variants?.length) {
@@ -78,9 +152,9 @@ export default function ProductActions({
     })
   }, [product.variants, options])
 
-  /* ---------------------------------------------
-     Option selection
-  --------------------------------------------- */
+  // -----------------------------------------
+  // Option selection
+  // -----------------------------------------
 
   const setOptionValue = (optionId: string, value: string) => {
     setOptions((prev) => ({
@@ -89,9 +163,9 @@ export default function ProductActions({
     }))
   }
 
-  /* ---------------------------------------------
-     Valid variant
-  --------------------------------------------- */
+  // -----------------------------------------
+  // Valid variant
+  // -----------------------------------------
 
   const isValidVariant = useMemo(() => {
     return product.variants?.some((variant) => {
@@ -101,9 +175,9 @@ export default function ProductActions({
     })
   }, [product.variants, options])
 
-  /* ---------------------------------------------
-     URL variant
-  --------------------------------------------- */
+  // -----------------------------------------
+  // URL variant
+  // -----------------------------------------
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams.toString())
@@ -131,43 +205,112 @@ export default function ProductActions({
     searchParams,
   ])
 
-  /* ---------------------------------------------
-     Stock
-  --------------------------------------------- */
+  // -----------------------------------------
+  // Stock
+  // -----------------------------------------
 
   const inStock = useMemo(() => {
-    if (selectedVariant && !selectedVariant.manage_inventory) {
+    if (!selectedVariant) {
+      return false
+    }
+
+    if (!selectedVariant.manage_inventory) {
       return true
     }
 
-    if (selectedVariant?.allow_backorder) {
+    if (selectedVariant.allow_backorder) {
       return true
     }
 
-    if (
-      selectedVariant?.manage_inventory &&
+    return (
       (selectedVariant.inventory_quantity || 0) > 0
-    ) {
-      return true
-    }
-
-    return false
+    )
   }, [selectedVariant])
 
-  /* ---------------------------------------------
-     Intersection
-  --------------------------------------------- */
+  // -----------------------------------------
+  // Intersection
+  // -----------------------------------------
 
   const actionsRef = useRef<HTMLDivElement>(null)
 
   const inView = useIntersection(actionsRef, "0px")
 
-  /* ---------------------------------------------
-     Add to cart
-  --------------------------------------------- */
+  // -----------------------------------------
+  // Quantity controls
+  // -----------------------------------------
+
+  const normalizeQuantity = (value: number) => {
+    const clamped = Math.min(
+      maxQuantity,
+      Math.max(minQuantity, value)
+    )
+
+    return Number(
+      clamped.toFixed(quantityPrecision)
+    )
+  }
+
+  const increaseQuantity = () => {
+    const current = validQuantity ? quantity : minQuantity
+
+    const next = normalizeQuantity(
+      current + quantityStep
+    )
+
+    setQuantityInput(String(next))
+  }
+
+  const decreaseQuantity = () => {
+    const current = validQuantity ? quantity : minQuantity
+
+    const next = normalizeQuantity(
+      current - quantityStep
+    )
+
+    setQuantityInput(String(next))
+  }
+
+  const handleQuantityChange = (value: string) => {
+    // Support Persian and Arabic numerals
+    const normalized = value
+      .replace(/[۰-۹]/g, (digit) =>
+        String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit))
+      )
+      .replace(/[٠-٩]/g, (digit) =>
+        String("٠١٢٣٤٥٦٧٨٩".indexOf(digit))
+      )
+      .replace(/٫/g, ".")
+      .replace(/,/g, ".")
+
+    // Allow typing decimal numbers
+    if (/^\d*\.?\d*$/.test(normalized)) {
+      setQuantityInput(normalized)
+    }
+  }
+
+  const handleQuantityBlur = () => {
+    if (!validQuantity) {
+      setQuantityInput(String(minQuantity))
+      return
+    }
+
+    setQuantityInput(
+      String(normalizeQuantity(quantity))
+    )
+  }
+
+  // -----------------------------------------
+  // Add to cart
+  // -----------------------------------------
 
   const handleAddToCart = async () => {
-    if (!selectedVariant?.id) {
+    if (
+      !selectedVariant?.id ||
+      !validQuantity ||
+      !inStock ||
+      !isValidVariant ||
+      isAdding
+    ) {
       return
     }
 
@@ -184,17 +327,23 @@ export default function ProductActions({
     }
   }
 
-  /* ---------------------------------------------
-     Button state
-  --------------------------------------------- */
+  // -----------------------------------------
+  // Button label
+  // -----------------------------------------
 
   const buttonLabel = !selectedVariant
     ? "انتخاب نوع محصول"
     : !inStock || !isValidVariant
       ? "ناموجود"
-      : isAdding
-        ? "در حال افزودن..."
-        : "افزودن به سبد خرید"
+      : !validQuantity
+        ? "مقدار سفارش را بررسی کنید"
+        : isAdding
+          ? "در حال افزودن..."
+          : "افزودن به سبد خرید"
+
+  // -----------------------------------------
+  // UI
+  // -----------------------------------------
 
   return (
     <>
@@ -204,6 +353,7 @@ export default function ProductActions({
         dir="rtl"
       >
         {/* Options */}
+
         {(product.variants?.length ?? 0) > 1 && (
           <div className="space-y-5">
             {(product.options || []).map((option) => (
@@ -230,6 +380,7 @@ export default function ProductActions({
         )}
 
         {/* Price */}
+
         <div
           className="
             rounded-2xl
@@ -251,15 +402,16 @@ export default function ProductActions({
         </div>
 
         {/* Stock */}
+
         <div className="flex items-center gap-2 px-1">
           <span
             className={`
               h-2.5 w-2.5 rounded-full
               ${
-              inStock
-                ? "bg-[rgb(var(--color-success))]"
-                : "bg-[rgb(var(--color-danger))]"
-            }
+                inStock
+                  ? "bg-[rgb(var(--color-success))]"
+                  : "bg-[rgb(var(--color-danger))]"
+              }
             `}
           />
 
@@ -267,64 +419,147 @@ export default function ProductActions({
             className={`
               text-xs font-semibold
               ${
-              inStock
-                ? "text-[rgb(var(--color-success))]"
-                : "text-[rgb(var(--color-danger))]"
-            }
+                inStock
+                  ? "text-[rgb(var(--color-success))]"
+                  : "text-[rgb(var(--color-danger))]"
+              }
             `}
           >
-            {inStock ? "موجود و آماده سفارش" : "در حال حاضر موجود نیست"}
+            {inStock
+              ? "موجود و آماده سفارش"
+              : "در حال حاضر موجود نیست"}
           </span>
         </div>
 
+        {/* Flexible Quantity */}
 
-        <div className="flex items-center justify-between rounded-2xl border border-[rgb(var(--color-border))] bg-[rgb(var(--color-surface))] p-2">
-  <span className="px-3 text-sm font-semibold text-[rgb(var(--color-foreground))]">
-    تعداد
-  </span>
+        <div
+          className="
+            rounded-2xl
+            border border-[rgb(var(--color-border))]
+            bg-[rgb(var(--color-surface))]
+            p-4
+          "
+        >
+          <div className="mb-3 flex items-center justify-between">
+            <label
+              htmlFor="product-quantity"
+              className="text-sm font-bold text-[rgb(var(--color-foreground))]"
+            >
+              مقدار سفارش
+            </label>
+
+            <span className="rounded-lg bg-[rgb(var(--color-primary)/0.08)] px-3 py-1 text-xs font-bold text-[rgb(var(--color-primary))]">
+              واحد: {unitLabel}
+            </span>
+          </div>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setQuantity((prev) => prev + 1)}
-              disabled={!!disabled || isAdding}
-              className="
-        flex h-10 w-10 items-center justify-center
-        rounded-xl
-        bg-[rgb(var(--color-surface-muted))]
-        text-lg font-bold
-        transition
-        hover:bg-[rgb(var(--color-primary)/0.08)]
-        disabled:opacity-50
-      "
-            >
-              +
-            </button>
-
-            <span className="flex h-10 min-w-12 items-center justify-center rounded-xl border border-[rgb(var(--color-border))] text-sm font-bold">
-      {quantity}
-    </span>
+            {/* Decrease */}
 
             <button
               type="button"
-              onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
-              disabled={quantity <= 1 || !!disabled || isAdding}
+              onClick={decreaseQuantity}
+              disabled={
+                !validQuantity ||
+                quantity <= minQuantity ||
+                !!disabled ||
+                isAdding
+              }
               className="
-        flex h-10 w-10 items-center justify-center
-        rounded-xl
-        bg-[rgb(var(--color-surface-muted))]
-        text-lg font-bold
-        transition
-        hover:bg-[rgb(var(--color-primary)/0.08)]
-        disabled:opacity-40
-      "
+                flex h-12 w-12 shrink-0
+                items-center justify-center
+                rounded-xl
+                bg-[rgb(var(--color-surface-muted))]
+                text-xl font-bold
+                transition
+                hover:bg-[rgb(var(--color-primary)/0.08)]
+                disabled:opacity-40
+              "
+              aria-label="کاهش مقدار"
             >
               −
             </button>
+
+            {/* Editable quantity */}
+
+            <div className="relative flex-1">
+              <input
+                id="product-quantity"
+                type="text"
+                inputMode="decimal"
+                dir="ltr"
+                value={quantityInput}
+                onChange={(e) =>
+                  handleQuantityChange(e.target.value)
+                }
+                onBlur={handleQuantityBlur}
+                disabled={!!disabled || isAdding}
+                placeholder="مقدار را وارد کنید"
+                className="
+                  h-12 w-full
+                  rounded-xl
+                  border border-[rgb(var(--color-border))]
+                  bg-[rgb(var(--color-surface))]
+                  px-3
+                  text-center text-base font-bold
+                  text-[rgb(var(--color-foreground))]
+                  outline-none
+                  transition
+                  focus:border-[rgb(var(--color-primary))]
+                  disabled:opacity-50
+                "
+              />
+            </div>
+
+            {/* Increase */}
+
+            <button
+              type="button"
+              onClick={increaseQuantity}
+              disabled={
+                !validQuantity ||
+                quantity >= maxQuantity ||
+                !!disabled ||
+                isAdding
+              }
+              className="
+                flex h-12 w-12 shrink-0
+                items-center justify-center
+                rounded-xl
+                bg-[rgb(var(--color-surface-muted))]
+                text-xl font-bold
+                transition
+                hover:bg-[rgb(var(--color-primary)/0.08)]
+                disabled:opacity-40
+              "
+              aria-label="افزایش مقدار"
+            >
+              +
+            </button>
           </div>
+
+          {/* Quantity information */}
+
+          <div className="mt-3 flex items-center justify-between text-[10px] text-[rgb(var(--color-foreground-muted))]">
+            <span>
+              حداقل سفارش: {minQuantity} {unitLabel}
+            </span>
+
+            <span>
+              هر مرحله: {quantityStep} {unitLabel}
+            </span>
+          </div>
+
+          {!validQuantity && (
+            <p className="mt-2 text-xs text-[rgb(var(--color-danger))]">
+              لطفاً مقدار معتبر وارد کنید.
+            </p>
+          )}
         </div>
 
         {/* Add to cart */}
+
         <Button
           onClick={handleAddToCart}
           disabled={
@@ -332,7 +567,8 @@ export default function ProductActions({
             !selectedVariant ||
             !!disabled ||
             isAdding ||
-            !isValidVariant
+            !isValidVariant ||
+            !validQuantity
           }
           variant="primary"
           isLoading={isAdding}
@@ -354,6 +590,7 @@ export default function ProductActions({
         </Button>
 
         {/* Trust information */}
+
         <div
           className="
             grid grid-cols-2

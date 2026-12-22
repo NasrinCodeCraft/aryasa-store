@@ -89,7 +89,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
                 قیمت
               </span>
 
-              <span
+              {/* <span
                 className="
                   mt-1 block
                   text-base font-black
@@ -99,13 +99,19 @@ const ProductCard = ({ product }: ProductCardProps) => {
                 {price?.calculated_amount != null
                   ? price.calculated_amount.toLocaleString("fa-IR")
                   : "استعلام قیمت"}
-              </span>
+              </span> */}
 
-              {price?.calculated_amount != null && (
+              {/* {price?.calculated_amount != null && (
                 <span className="text-[10px] text-[rgb(var(--color-foreground-muted))]">
                   {price.currency_code?.toUpperCase()}
                 </span>
-              )}
+              )} */}
+
+
+            {price?.calculated_amount != null
+              ? `${Math.round(price.calculated_amount).toLocaleString("fa-IR")} تومان`
+              : "استعلام قیمت"}
+
             </div>
 
             <span

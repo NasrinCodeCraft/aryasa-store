@@ -135,7 +135,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
           </div>
 
           {/* Shipping */}
-          <div className="flex items-center justify-between gap-4">
+          {/* <div className="flex items-center justify-between gap-4">
             <div>
               <span
                 className="
@@ -175,7 +175,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
                 currency_code,
               })}
             </span>
-          </div>
+          </div> */}
 
           {/* Discount */}
           {!!discount_subtotal && discount_subtotal > 0 && (
@@ -256,7 +256,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
           )}
 
           {/* Taxes */}
-          <div className="flex items-center justify-between gap-4">
+          {/* <div className="flex items-center justify-between gap-4">
             <div>
               <span
                 className="
@@ -296,7 +296,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
                 currency_code,
               })}
             </span>
-          </div>
+          </div> */}
         </div>
 
         {/* Divider */}
@@ -361,47 +361,6 @@ const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
           </div>
         </div>
 
-        {/* Trust note */}
-        <div
-          className="
-            mt-4
-            flex
-            items-center
-            gap-2
-            rounded-xl
-            bg-[rgb(var(--color-surface-muted))]
-            px-3
-            py-3
-          "
-        >
-          <span
-            className="
-              flex
-              h-7
-              w-7
-              shrink-0
-              items-center
-              justify-center
-              rounded-lg
-              bg-[rgb(var(--color-accent)/0.12)]
-              text-xs
-              font-black
-              text-[rgb(var(--color-accent))]
-            "
-          >
-            ✓
-          </span>
-
-          <p
-            className="
-              text-[10px]
-              leading-5
-              text-[rgb(var(--color-foreground-muted))]
-            "
-          >
-            مبلغ نهایی قبل از پرداخت به شما نمایش داده می‌شود.
-          </p>
-        </div>
       </div>
     </div>
   )

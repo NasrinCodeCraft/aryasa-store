@@ -188,51 +188,6 @@ const Summary = ({ cart }: SummaryProps) => {
             پس از تأیید آدرس، سفارش شما ثبت می‌شود و برای هماهنگی با شما تماس می‌گیریم.
           </p>
         </div>
-
-        {/* =====================================================
-            TRUST
-        ====================================================== */}
-
-        <div
-          className="
-            flex
-            items-center
-            gap-3
-            border-t
-            border-[rgb(var(--color-border))]
-            px-5
-            py-4
-            sm:px-6
-          "
-        >
-          <div
-            className="
-              flex
-              h-8
-              w-8
-              shrink-0
-              items-center
-              justify-center
-              rounded-xl
-              bg-[rgb(var(--color-accent)/0.12)]
-              text-xs
-              font-black
-              text-[rgb(var(--color-accent))]
-            "
-          >
-            ✓
-          </div>
-
-          <p
-            className="
-              text-[10px]
-              leading-5
-              text-[rgb(var(--color-foreground-muted))]
-            "
-          >
-            قیمت نهایی سفارش قبل از ثبت خرید به شما نمایش داده می‌شود.
-          </p>
-        </div>
       </div>
     </aside>
   )

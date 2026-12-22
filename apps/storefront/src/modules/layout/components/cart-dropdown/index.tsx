@@ -432,13 +432,13 @@ const CartDropdown = ({ cart: cartState }: CartDropdownProps) => {
                                     {item.title}
                                   </LocalizedClientLink>
 
-                                  <div className="mt-1 text-[10px] text-[rgb(var(--color-foreground-muted))]">
+                                  {/* <div className="mt-1 text-[10px] text-[rgb(var(--color-foreground-muted))]">
                                     <LineItemOptions
                                       variant={item.variant}
                                       data-testid="cart-item-variant"
                                       data-value={item.variant}
                                     />
-                                  </div>
+                                  </div> */}
                                 </div>
 
                                 <div className="shrink-0 text-left">

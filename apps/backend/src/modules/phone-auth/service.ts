@@ -258,12 +258,35 @@ class PhoneAuthProviderService extends AbstractAuthModuleProvider {
   }
 
   async update(
-    authIdentityId: string,
-    data: Record<string, any>
-  ): Promise<Record<string, any>> {
-    return {
-      id: authIdentityId,
-      ...data,
+    data: Record<string, unknown>,
+    authIdentityProviderService: AuthIdentityProviderService
+  ): Promise<AuthenticationResponse> {
+    const entityId = data.entity_id
+
+    if (typeof entityId !== "string" || !entityId) {
+      return {
+        success: false,
+        error: "Phone identity is required",
+      }
+    }
+
+    try {
+      const authIdentity = await authIdentityProviderService.update(
+        entityId,
+        {
+          provider_metadata: data.provider_metadata as Record<string, unknown>,
+        }
+      )
+
+      return {
+        success: true,
+        authIdentity,
+      }
+    } catch (error) {
+      return {
+        success: false,
+        error: error instanceof Error ? error.message : "Identity update failed",
+      }
     }
   }
 
