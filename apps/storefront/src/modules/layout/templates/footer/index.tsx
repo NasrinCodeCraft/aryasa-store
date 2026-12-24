@@ -210,102 +210,49 @@ export default async function Footer() {
           "
         >
 
-          {/* ===================================================
-              BRAND
-          ==================================================== */}
+         
+{/* ===================================================
+    BRAND
+==================================================== */}
 
-          <div>
-            <LocalizedClientLink
-              href="/"
-              className="
-                inline-flex
-                items-center
-                gap-3
-              "
-            >
+<div>
+  <LocalizedClientLink
+    href="/"
+    className="inline-flex items-center gap-3"
+    data-testid="store-link"
+  >
+    <div
+      className="
+        flex
+        shrink-0
+        flex-col
+        items-center
+        justify-center
+        leading-none
+        bg-white/80
+        rounded-xl
+      "
+    >
+      <Image
+        src="/images/aryasa-logo.png"
+        alt="آریاسا"
+        width={100}
+        height={50}
+      />
+    </div>
 
-              <LocalizedClientLink
-                href="/"
-                className="
-              flex
-              shrink-0
-              flex-col
-              items-center
-              justify-center
-              leading-none
-              bg-white/80
-              rounded-xl
-            "
-                data-testid="store-link"
-              >
-                <Image
-                  src="/images/aryasa-logo.png"
-                  alt="آریاسا"
-                  width={100}
-                  height={50}
-                />
-              </LocalizedClientLink>
+    <div>
+      <div className="text-xl font-black tracking-tight">
+        ARYASA
+      </div>
 
-              <div>
-                <div className="text-xl font-black tracking-tight">
-                  ARYASA
-                </div>
+      <div className="mt-1 text-[10px] text-white/50">
+        تأمین مصالح ساختمانی
+      </div>
+    </div>
+  </LocalizedClientLink>
+</div>
 
-                <div className="mt-1 text-[10px] text-white/50">
-                  تأمین مصالح ساختمانی
-                </div>
-              </div>
-            </LocalizedClientLink>
-
-            <p
-              className="
-                mt-6
-                max-w-sm
-                text-xs
-                leading-7
-                text-white/55
-              "
-            >
-              مرجع آنلاین تهیه مصالح ساختمانی با هدف ساده‌تر
-              کردن خرید برای پروژه‌های کوچک و بزرگ.
-            </p>
-
-            {/* Trust */}
-
-            <div
-              className="
-                mt-6
-                inline-flex
-                items-center
-                gap-2
-                rounded-xl
-                border
-                border-white/10
-                bg-white/[0.04]
-                px-3
-                py-2.5
-              "
-            >
-              <span
-                className="
-                  flex
-                  h-6
-                  w-6
-                  items-center
-                  justify-center
-                  rounded-lg
-                  bg-[rgb(var(--color-accent)/0.12)]
-                  text-[rgb(var(--color-accent))]
-                "
-              >
-                ✓
-              </span>
-
-              <span className="text-[10px] text-white/65">
-                خرید و تأمین ساده‌تر مصالح
-              </span>
-            </div>
-          </div>
 
           {/* ===================================================
               CATEGORIES

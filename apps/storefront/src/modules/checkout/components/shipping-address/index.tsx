@@ -40,7 +40,7 @@ const ShippingAddress = ({
       cart?.shipping_address?.province || "",
     "shipping_address.phone":
       cart?.shipping_address?.phone || "",
-    email: cart?.email || "",
+    // email: cart?.email || "",
   })
 
   const countriesInRegion = useMemo(
@@ -86,12 +86,12 @@ const ShippingAddress = ({
       }))
     }
 
-    if (email) {
-      setFormData((prevState) => ({
-        ...prevState,
-        email,
-      }))
-    }
+    // if (email) {
+    //   setFormData((prevState) => ({
+    //     ...prevState,
+    //     email,
+    //   }))
+    // }
   }
 
   useEffect(() => {
@@ -102,9 +102,9 @@ const ShippingAddress = ({
       )
     }
 
-    if (cart && !cart.email && customer?.email) {
-      setFormAddress(undefined, customer.email)
-    }
+    // if (cart && !cart.email && customer?.email) {
+    //   setFormAddress(undefined, customer.email)
+    // }
   }, [cart, customer?.email])
 
   const handleChange = (
@@ -474,7 +474,7 @@ const ShippingAddress = ({
           ACCOUNT / EMAIL
       ====================================================== */}
 
-      <section
+      {/* <section
         className="
           mt-4
           overflow-hidden
@@ -584,7 +584,7 @@ const ShippingAddress = ({
             </span>
           </div>
         </div>
-      </section>
+      </section> */}
     </div>
   )
 }

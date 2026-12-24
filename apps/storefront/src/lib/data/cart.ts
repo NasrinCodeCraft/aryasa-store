@@ -396,12 +396,12 @@ export async function setAddresses(
 
     const data: HttpTypes.StoreUpdateCart = {
       shipping_address: shippingAddress,
-      email: String(formData.get("email") ?? ""),
+      // email: String(formData.get("email") ?? ""),
     }
 
-    if (formData.get("same_as_billing") === "on") {
-      data.billing_address = shippingAddress
-    }
+    // if (formData.get("same_as_billing") === "on") {
+    //   data.billing_address = shippingAddress
+    // }
 
     await updateCart(data)
 

@@ -12,6 +12,21 @@ const vazirmatn = Vazirmatn({
 
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseURL()),
+
+icons: {
+  icon: [
+    {
+      url: "/icon.png",
+      type: "image/png",
+      media: "(prefers-color-scheme: light)",
+    },
+    {
+      url: "/icon-dark.png",
+      type: "image/png",
+      media: "(prefers-color-scheme: dark)",
+    },
+  ],
+},
 }
 
 export default function RootLayout(props: { children: React.ReactNode }) {
